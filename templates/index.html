@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CareerCraft helps school students discover their ideal career path through a fun quiz." />
+  <title>CareerCraft - Discover Your Dream Career</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="/" class="logo">Career<span>Craft</span></a>
+    <ul class="nav-links">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/quiz">Take Quiz</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-icon">🎯</div>
+      <h1>Discover Your Dream Career</h1>
+      <p>Not sure what career is right for you? Take our quick 5-question quiz and find out which career path matches your personality!</p>
+      <a href="/quiz" class="btn btn-primary" id="start-quiz-btn">🚀 Start the Quiz</a>
+    </section>
+
+    <!-- Feature Cards -->
+    <section class="features">
+      <div class="feature-card" id="feature-quick">
+        <div class="icon">⚡</div>
+        <h3>Quick &amp; Fun</h3>
+        <p>Just 5 simple questions. Takes less than 2 minutes!</p>
+      </div>
+      <div class="feature-card" id="feature-personalized">
+        <div class="icon">🎯</div>
+        <h3>Personalized Results</h3>
+        <p>Get career suggestions tailored to your unique interests.</p>
+      </div>
+      <div class="feature-card" id="feature-free">
+        <div class="icon">🆓</div>
+        <h3>100% Free</h3>
+        <p>No sign-ups, no fees. Just answers and results!</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made with ❤️ by <span>CareerCraft</span> &bull; Helping students find their path</p>
+  </footer>
+</body>
+</html>

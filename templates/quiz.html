@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerCraft - Take the Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="/" class="logo">Career<span>Craft</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/quiz" class="active">Take Quiz</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <!-- Quiz Header -->
+    <div class="quiz-header">
+      <h1>🧭 Find Your Path</h1>
+      <p>Answer each question honestly — there are no wrong answers!</p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+      <div class="fill" id="progress-fill"></div>
+    </div>
+
+    <!-- Quiz Form -->
+    <form action="/result" method="POST" id="quiz-form">
+      {% for q in questions %}
+      <div class="question-card" id="question-{{ q.id }}">
+        <span class="question-number">QUESTION {{ q.id }} OF {{ questions|length }}</span>
+        <h3>{{ q.question }}</h3>
+        <div class="options">
+          {% for opt in q.options %}
+          <label class="option-label">
+            <input type="radio" name="q{{ q.id }}" value="{{ opt.category }}" required />
+            {{ opt.text }}
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+
+      <!-- Submit Button -->
+      <div class="quiz-submit">
+        <button type="submit" class="btn btn-primary" id="submit-quiz-btn">
+          ✨ See My Results
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made with ❤️ by <span>CareerCraft</span></p>
+  </footer>
+
+  <!-- Script: Update progress bar when options are selected -->
+  <script>
+    const form = document.getElementById('quiz-form');
+    const fill = document.getElementById('progress-fill');
+    const total = {{ questions|length }};
+
+    form.addEventListener('change', () => {
+      // Count how many questions have been answered
+      let answered = 0;
+      for (let i = 1; i <= total; i++) {
+        if (form.querySelector(`input[name="q${i}"]:checked`)) {
+          answered++;
+        }
+      }
+      // Update the progress bar width
+      fill.style.width = (answered / total * 100) + '%';
+    });
+  </script>
+</body>
+</html>

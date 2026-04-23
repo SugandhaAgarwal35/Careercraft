@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerCraft - Your Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="/" class="logo">Career<span>Craft</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/quiz">Take Quiz</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="result-container">
+
+      <!-- Result Card -->
+      <div class="result-card" id="result-card">
+        <div class="result-icon">{{ result.icon }}</div>
+        <h1>{{ result.title }}</h1>
+        <p>{{ result.description }}</p>
+      </div>
+
+      <!-- Career Suggestions -->
+      <div class="careers-section" id="careers-section">
+        <h2>🎯 Careers You Should Explore</h2>
+        <ul class="career-list">
+          {% for career in result.careers %}
+          <li>{{ career }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="result-actions">
+        <a href="/quiz" class="btn btn-primary" id="retake-btn">🔄 Retake Quiz</a>
+        <a href="/" class="btn btn-secondary" id="home-btn">🏠 Back to Home</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made with ❤️ by <span>CareerCraft</span></p>
+  </footer>
+</body>
+</html>
