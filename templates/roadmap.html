@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore career roadmaps for Technology, Medical, Arts, and Business paths. Step-by-step guides for school students." />
+  <title>CareerCraft - Career Roadmaps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="/" class="logo">Career<span>Craft</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/quiz">Take Quiz</a></li>
+      <li><a href="/roadmap" class="active">Roadmap</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <!-- Roadmap Header -->
+    <section class="roadmap-hero">
+      <div class="hero-icon">🗺️</div>
+      <h1>Career Roadmaps</h1>
+      <p>Choose a career path below and get a detailed, step-by-step guide to help you navigate your journey from school to success.</p>
+    </section>
+
+    <!-- Category Cards Grid -->
+    <section class="roadmap-grid" id="roadmap-categories">
+      {% for cat in categories %}
+      <a href="/roadmap/{{ cat.key }}" class="roadmap-category-card" id="roadmap-cat-{{ cat.key }}" style="--card-accent: {{ cat.color }}">
+        <div class="roadmap-cat-icon">{{ cat.icon }}</div>
+        <div class="roadmap-cat-info">
+          <h3>{{ cat.title }}</h3>
+          <p>{{ cat.subtitle }}</p>
+        </div>
+        <div class="roadmap-cat-arrow">→</div>
+      </a>
+      {% endfor %}
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made with ❤️ by <span>CareerCraft</span> &bull; Helping students find their path</p>
+  </footer>
+</body>
+</html>
