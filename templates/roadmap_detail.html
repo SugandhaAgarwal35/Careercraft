@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Step-by-step career roadmap for {{ roadmap.title }} — from school to success." />
+  <title>CareerCraft - {{ roadmap.title }} Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="/" class="logo">Career<span>Craft</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/quiz">Take Quiz</a></li>
+      <li><a href="/roadmap" class="active">Roadmap</a></li>
+    </ul>
+  </nav>
+
+  <div class="container roadmap-detail-container">
+    <!-- Roadmap Header -->
+    <section class="roadmap-detail-header" style="--accent: {{ roadmap.color }}">
+      <a href="/roadmap" class="roadmap-back-link" id="back-to-roadmaps">← All Roadmaps</a>
+      <div class="roadmap-detail-icon">{{ roadmap.icon }}</div>
+      <h1>{{ roadmap.title }}</h1>
+      <p class="roadmap-detail-subtitle">{{ roadmap.subtitle }}</p>
+    </section>
+
+    <!-- Timeline / Steps -->
+    <section class="roadmap-timeline" style="--accent: {{ roadmap.color }}">
+      {% for step in roadmap.steps %}
+      <div class="roadmap-step" id="step-{{ loop.index }}">
+        <div class="step-connector">
+          <div class="step-number">{{ loop.index }}</div>
+          {% if not loop.last %}
+          <div class="step-line"></div>
+          {% endif %}
+        </div>
+        <div class="step-content">
+          <h3>{{ step.title }}</h3>
+          <p class="step-description">{{ step.description }}</p>
+          <div class="step-tip">
+            <span class="tip-icon">💡</span>
+            <span class="tip-text">{{ step.tip }}</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+
+    <!-- Action Buttons -->
+    <div class="roadmap-actions">
+      <a href="/roadmap" class="btn btn-secondary" id="explore-more-btn">🗺️ Explore Other Paths</a>
+      <a href="/quiz" class="btn btn-primary" id="take-quiz-btn">🧭 Take the Quiz</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made with ❤️ by <span>CareerCraft</span> &bull; Helping students find their path</p>
+  </footer>
+</body>
+</html>
